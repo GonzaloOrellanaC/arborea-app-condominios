@@ -1,0 +1,507 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --ion-font-family: 'Plus Jakarta Sans', sans-serif;
+
+  /* Natural Tones Palette */
+  --arborea-primary: #8BA888; /* Sage Green */
+  --arborea-primary-shade: #5A6F58;
+  --arborea-primary-tint: #F0F4EF;
+  
+  --arborea-secondary: #A1887F; /* Brown Earth */
+  --arborea-tertiary: #5D4037; /* Deep Brown Text */
+  
+  --arborea-bg: #F5EFE6; /* Lighter beige from image */
+  --arborea-sidebar-bg: #F5F1E9;
+  --arborea-active: #D9E4D8;
+  --arborea-text-muted: #8C8379;
+  --arborea-border: #E5E0D8;
+  --arborea-white: #FFFFFF;
+
+  /* Card Colors from Image */
+  --card-green: #E4ECE2;
+  --card-brown: #EAE3DD;
+  --card-blue: #E1EAF6;
+  --card-sand: #F1E9E0;
+  --card-yellow: #F9F1D8;
+  --card-red: #F9E5E4;
+  
+  --card-green-accent: #8BA888;
+  --card-brown-accent: #A1887F;
+  --card-blue-accent: #3880ff;
+  --card-sand-accent: #A1887F;
+  --card-yellow-accent: #ffc400;
+  --card-red-accent: #eb445a;
+
+  /* Ionic Overrides */
+  --ion-color-primary: var(--arborea-primary);
+  --ion-color-primary-rgb: 139, 168, 136;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: var(--arborea-primary-shade);
+  --ion-color-primary-tint: var(--arborea-primary-tint);
+
+  --ion-background-color: var(--arborea-bg);
+  --ion-text-color: #4A3F35;
+  --ion-card-background: var(--arborea-white);
+}
+
+body {
+  font-family: var(--ion-font-family);
+  background-color: var(--arborea-bg);
+  color: #4A3F35;
+  margin: 0;
+}
+
+.arborea-card {
+  background: var(--arborea-white);
+  border-radius: 1.5rem;
+  padding: 24px;
+  box-shadow: 0 10px 25px -5px rgba(74, 63, 53, 0.05);
+  border: 1px solid var(--arborea-border);
+  margin-bottom: 16px;
+}
+
+.arborea-card-highlight {
+  background: var(--arborea-primary);
+  color: white;
+  border-radius: 1.5rem;
+  padding: 24px;
+  box-shadow: 0 20px 25px -5px rgba(90, 111, 88, 0.3);
+}
+
+.arborea-btn {
+  --border-radius: 16px;
+  font-weight: 700;
+  text-transform: none;
+  --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.arborea-header {
+  background: transparent;
+  box-shadow: none;
+  --background: transparent;
+  padding-top: 4px;
+}
+
+.arborea-title {
+  color: var(--arborea-tertiary);
+  font-weight: 800;
+  letter-spacing: -1px;
+  font-size: 1.25rem;
+}
+
+.arborea-icon {
+  margin-bottom: 12px;
+  background: var(--arborea-bg);
+  padding: 12px;
+  border-radius: 16px;
+}
+
+/* Utils */
+.text-muted { color: var(--arborea-text-muted); }
+.font-bold { font-weight: 700; }
+.tracking-tight { letter-spacing: -0.025em; }
+
+/* Mobile Portal Simulation */
+.portal-frame {
+  max-width: 450px;
+  margin: 0 auto;
+  height: 100vh;
+  border: 12px solid #2D241E;
+  border-radius: 48px;
+  overflow: hidden;
+  position: relative;
+  background: #FAF7F2;
+}
+
+.portal-url-bar {
+  background: #f1f1f1;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+/* Utils */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arborea-icon {
+  margin-bottom: 8px;
+}
+
+/* Tabular listing styles */
+.arborea-table-header {
+  background: var(--arborea-bg);
+  padding: 6px 20px;
+  border-radius: 0.75rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 9px;
+  color: var(--arborea-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.arborea-table-row {
+  display: flex;
+  align-items: center;
+  padding: 6px 18px;
+  background: var(--arborea-white);
+  border-radius: 0.75rem;
+  margin-bottom: 4px;
+  border: 1px solid var(--arborea-border);
+  transition: background 0.2s;
+  font-size: 12px;
+}
+
+.arborea-table-row h3, 
+.arborea-card-compact h3,
+.arborea-table-row h2,
+.arborea-card-compact h2 {
+  font-size: 13px !important;
+  margin: 0 !important;
+  font-weight: 700;
+}
+
+.arborea-table-row p, 
+.arborea-card-compact p {
+  font-size: 11px !important;
+  margin: 0 !important;
+}
+
+.arborea-table-row:hover {
+  background: #fcfcfc;
+  border-color: var(--arborea-primary-tint);
+}
+
+.col-img { flex: 0 0 50px; }
+.col-name { flex: 1.5; padding-right: 12px; }
+.col-email { flex: 2; padding-right: 12px; }
+.col-role { flex: 1; padding-right: 12px; }
+.col-condo { flex: 1.5; padding-right: 12px; }
+.col-actions { flex: 1; text-align: right; }
+
+/* Custom columns for other pages */
+.col-rut { flex: 1; }
+.col-plan { flex: 0.8; }
+.col-status { flex: 0.8; }
+.col-units { flex: 0.8; }
+.col-id { flex: 1; }
+
+/* Compact version of cards for Desktop */
+.arborea-card-compact {
+  padding: 10px 16px!important;
+  border-radius: 1rem!important;
+  background: var(--arborea-white);
+  border: 1px solid var(--arborea-border);
+  margin-bottom: 6px;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  font-size: 13px;
+}
+
+.arborea-card-compact:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px -3px rgba(0,0,0,0.07);
+}
+
+/* Pagination container */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 8px;
+}
+
+.filter-sidebar {
+  background: white;
+  padding: 16px;
+  border-radius: 1rem;
+  border: 1px solid var(--arborea-border);
+  position: sticky;
+  top: 10px;
+}
+
+/* Sidebar & Layout */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  background: var(--arborea-bg);
+}
+
+.sidebar {
+  width: 240px;
+  background: var(--arborea-sidebar-bg);
+  border-right: 1px solid var(--arborea-border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 12px;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 32px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--arborea-tertiary);
+}
+
+.sidebar-menu {
+  flex: 1;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  color: var(--ion-text-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.sidebar-item:hover {
+  background: rgba(139, 168, 136, 0.05);
+}
+
+.sidebar-item.active {
+  background: var(--arborea-active);
+  font-weight: 600;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background: var(--arborea-bg);
+}
+
+.page-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.top-header {
+  height: 64px;
+  background: var(--arborea-bg);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 32px;
+  gap: 24px;
+  flex-shrink: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--arborea-border);
+}
+
+.search-bar {
+  background: var(--arborea-white);
+  border: 1px solid var(--arborea-border);
+  border-radius: 10px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 300px;
+}
+
+.search-bar input {
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.icon-button:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.avatar-placeholder {
+  width: 36px;
+  height: 36px;
+  background: #A1887F;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.8rem;
+}
+
+.scrollable-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 32px 32px;
+}
+
+/* Bento Stat Card */
+.stat-card {
+  padding: 24px;
+  border-radius: 20px;
+  transition: transform 0.2s;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--arborea-border);
+}
+
+.stat-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.stat-card-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+  color: #5D4037;
+  opacity: 0.8;
+}
+
+.stat-card-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+}
+
+.stat-card-btn {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* Arborea Modal Enhancements */
+.arborea-modal {
+  --width: 100%;
+  --height: 100%;
+  --border-radius: 0;
+}
+
+.modal-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: white;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  border-bottom: 1px solid var(--arborea-border);
+  flex-shrink: 0;
+}
+
+.modal-close-btn {
+  background: #f5f5f5;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--arborea-tertiary);
+  transition: background 0.2s;
+}
+
+.modal-close-btn:hover {
+  background: #eee;
+}
+
+.modal-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.modal-footer {
+  padding: 20px 24px 32px;
+  border-top: 1px solid var(--arborea-border);
+  flex-shrink: 0;
+  background: white;
+}
+
+@media (min-width: 768px) {
+  .arborea-modal {
+    --width: 500px;
+    --height: auto;
+    --max-height: 90vh;
+    --border-radius: 32px;
+    --box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-container {
+    border-radius: inherit;
+    height: auto;
+    max-height: 90vh;
+  }
+}
+
+.input-group label {
+  font-size: 14px;
+  color: var(--arborea-tertiary);
+  display: block;
+  margin-bottom: 8px;
+}
+

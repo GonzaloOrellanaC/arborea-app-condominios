@@ -1,0 +1,6 @@
+{
+  "name": "Arborea MVP",
+  "description": "Ecosistema de gestión de copropiedades con integración IoT, control de accesos QR y portal de residentes biofílico.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
