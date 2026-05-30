@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --ion-font-family: 'Plus Jakarta Sans', sans-serif;
+
+  /* Natural Tones Palette */
+  --arborea-primary: #8BA888; /* Sage Green */
+  --arborea-primary-shade: #5A6F58;
+  --arborea-primary-tint: #F0F4EF;
+  
+  --arborea-secondary: #A1887F; /* Brown Earth */
+  --arborea-tertiary: #5D4037; /* Deep Brown Text */
+  
+  --arborea-bg: #F5EFE6; /* Lighter beige from image */
+  --arborea-sidebar-bg: #F5F1E9;
+  --arborea-active: #D9E4D8;
+  --arborea-text-muted: #8C8379;
+  --arborea-border: #E5E0D8;
+  --arborea-white: #FFFFFF;
+
+  /* Card Colors */
+  --card-green: #E4ECE2;
+  --card-brown: #EAE3DD;
+  --card-blue: #E1EAF6;
+  --card-sand: #F1E9E0;
+  --card-yellow: #F9F1D8;
+  --card-red: #F9E5E4;
+  
+  --card-green-accent: #8BA888;
+  --card-brown-accent: #A1887F;
+  --card-blue-accent: #3880ff;
+  --card-sand-accent: #A1887F;
+  --card-yellow-accent: #ffc400;
+  --card-red-accent: #eb445a;
+
+  /* Ionic Overrides */
+  --ion-color-primary: var(--arborea-primary);
+  --ion-color-primary-rgb: 139, 168, 136;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: var(--arborea-primary-shade);
+  --ion-color-primary-tint: var(--arborea-primary-tint);
+
+  --ion-background-color: var(--arborea-bg);
+  --ion-text-color: #4A3F35;
+  --ion-card-background: var(--arborea-white);
+}
+
+/* Dark Mode Overrides */
+.dark {
+  --arborea-bg: #121411;
+  --arborea-sidebar-bg: #1E211D;
+  --arborea-active: #2D332C;
+  --arborea-text-muted: #9EA29B;
+  --arborea-border: #31362F;
+  --arborea-tertiary: #F1F3ED; /* Vibrant text */
+  --arborea-white: #1E211D; /* Card background */
+  
+  --arborea-primary-tint: #1E251D;
+  
+  /* Natural Tones Palette - Darker variants if needed */
+  /* Keep primary as is or slightly brighter */
+  --arborea-primary: #A4C1A1;
+  
+  /* Card Colors Dark Mode */
+  --card-green: #1D261B;
+  --card-brown: #26211E;
+  --card-blue: #1B212B;
+  --card-sand: #26231B;
+  --card-yellow: #2B281B;
+  --card-red: #2B1B1B;
+
+  --ion-background-color: var(--arborea-bg);
+  --ion-text-color: #E1E3DF;
+  --ion-card-background: var(--arborea-white);
+  --ion-item-background: var(--arborea-white);
+  
+  /* Ionic colors adjustment */
+  --ion-color-step-50: #1e1e1e;
+  --ion-color-step-100: #2a2a2a;
+  --ion-color-step-150: #363636;
+  --ion-color-step-200: #414141;
+  --ion-color-step-250: #4d4d4d;
+  --ion-color-step-300: #595959;
+  --ion-color-step-350: #656565;
+  --ion-color-step-400: #717171;
+  --ion-color-step-450: #7c7c7c;
+  --ion-color-step-500: #888888;
+  --ion-color-step-550: #949494;
+  --ion-color-step-600: #a0a0a0;
+  --ion-color-step-650: #acacac;
+  --ion-color-step-700: #b8b8b8;
+  --ion-color-step-750: #c3c3c3;
+  --ion-color-step-800: #cfcfcf;
+  --ion-color-step-850: #dbdbdb;
+  --ion-color-step-900: #e7e7e7;
+  --ion-color-step-950: #f3f3f3;
+}
+
+.arborea-card {
+  background: var(--arborea-white);
+  border-radius: 1.5rem;
+  padding: 24px;
+  box-shadow: 0 10px 25px -5px rgba(74, 63, 53, 0.05);
+  border: 1px solid var(--arborea-border);
+  margin-bottom: 16px;
+}
+
+.arborea-btn {
+  --border-radius: 16px;
+  font-weight: 700;
+  text-transform: none;
+  --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.arborea-title {
+  color: var(--arborea-tertiary);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* QR Scanner Visibility */
+body.barcode-scanner-active {
+  --background: transparent;
+  --ion-background-color: transparent;
+  visibility: hidden;
+}
+
+body.barcode-scanner-active ion-content {
+  --background: transparent;
+  visibility: hidden;
+}
+
+body.barcode-scanner-active .scanner-ui-controls {
+  visibility: visible;
+}
+
+

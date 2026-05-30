@@ -10,6 +10,7 @@ import PaseQR from './models/PaseQR';
 import Notificacion from './models/Notificacion';
 import Reserva from './models/Reserva';
 import dotenv from 'dotenv';
+import { getMongoUri } from './utils/mongo';
 
 dotenv.config();
 
@@ -17,9 +18,8 @@ const SEED_PASSWORD = 'test1234';
 
 export async function seed(isAuto = false) {
   try {
-    const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/arborea';
     if (mongoose.connection.readyState === 0) {
-      await mongoose.connect(MONGODB_URI);
+      await mongoose.connect(getMongoUri());
     }
 
     console.log('🌱 Iniciando Carga de Datos Arborea v2...');
@@ -42,7 +42,8 @@ export async function seed(isAuto = false) {
     const roles = [
       { nombre_rol: 'super_admin', permisos: new Map([['saas', { lectura: true, escritura: true, eliminacion: true }]]) },
       { nombre_rol: 'admin_local', permisos: new Map([['condominio', { lectura: true, escritura: true, eliminacion: false }]]) },
-      { nombre_rol: 'residente', permisos: new Map([['unidad', { lectura: true, escritura: false, eliminacion: false }]]) }
+      { nombre_rol: 'residente', permisos: new Map([['unidad', { lectura: true, escritura: false, eliminacion: false }]]) },
+      { nombre_rol: 'conserje', permisos: new Map([['conserjeria', { lectura: true, escritura: true, eliminacion: false }]]) }
     ];
     await RolPermiso.insertMany(roles);
 
@@ -139,6 +140,15 @@ export async function seed(isAuto = false) {
       rol: 'super_admin',
       condominio_id: condominioCasas._id,
       perfil: { telefono: '+56900000000' }
+    }).save();
+
+    await new Usuario({
+      nombre: 'Don Juan Conserje',
+      email: 'conserje@arborea.cl',
+      password_hash: SEED_PASSWORD,
+      rol: 'conserje',
+      condominio_id: condominioCasas._id,
+      perfil: { telefono: '+56988887777' }
     }).save();
 
     // 6. Propietarios y Arrendatarios

@@ -1,0 +1,6 @@
+{
+  "watch": ["server.ts", "server/"],
+  "ext": "ts,js,json",
+  "exec": "tsx server.ts",
+  "ignore": ["arborea-app/*", "node_modules/*"]
+}

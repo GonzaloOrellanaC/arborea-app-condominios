@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Arborea App</string>
+    <string name="title_activity_main">Arborea App</string>
+    <string name="package_name">om.arborea.app</string>
+    <string name="custom_url_scheme">om.arborea.app</string>
+</resources>

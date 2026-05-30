@@ -1,0 +1,159 @@
+.login-page-content {
+  --background: var(--arborea-bg);
+}
+
+.login-layout {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.login-form-panel {
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-branding {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.login-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 86px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 10px 18px -10px rgba(74, 63, 53, 0.34);
+}
+
+.login-brand-title {
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: clamp(2rem, 2.5vw, 2.25rem);
+}
+
+.login-brand-subtitle {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+
+.login-card {
+  padding: clamp(16px, 2vw, 22px);
+  margin-bottom: 12px;
+}
+
+.login-card-title {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 1.15rem;
+}
+
+.login-input-item {
+  --border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.login-submit-btn {
+  height: 50px;
+  font-size: 0.97rem;
+}
+
+.login-recovery-row {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.84rem;
+}
+
+.login-recovery-link {
+  color: var(--arborea-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-demo-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 12px;
+  font-size: 0.72rem;
+  color: #666;
+}
+
+.login-demo-box p {
+  margin: 0;
+}
+
+.login-demo-box p + p {
+  margin-top: 4px;
+}
+
+.login-footer-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0.56;
+}
+
+.login-footer-mark p {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 900px) {
+  .login-layout {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .login-form-panel {
+    max-width: 520px;
+  }
+
+  .login-brand-badge {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+  }
+
+  .login-brand-title {
+    font-size: 1.9rem;
+    margin-top: 10px;
+  }
+
+  .login-card {
+    padding: 14px;
+  }
+
+  .login-card-title {
+    font-size: 1.03rem;
+    margin-bottom: 12px;
+  }
+
+  .login-input-item {
+    margin-bottom: 10px;
+  }
+
+  .login-submit-btn {
+    height: 46px;
+  }
+
+  .login-demo-box {
+    font-size: 0.68rem;
+  }
+
+  .login-footer-mark {
+    margin-bottom: 6px;
+  }
+}

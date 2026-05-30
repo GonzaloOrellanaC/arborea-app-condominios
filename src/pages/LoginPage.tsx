@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { 
-  IonPage, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, 
-  IonItem, IonLabel, IonInput, IonButton, IonIcon, IonLoading, IonToast
+  IonPage, IonContent, IonItem, IonLabel, IonInput, IonButton, IonLoading, IonToast
 } from '@ionic/react';
 import { LogIn, Leaf } from 'lucide-react';
 import ArboreaLogo from '../components/ArboreaLogo';
 import axios from 'axios';
 import { useHistory } from 'react-router-dom';
+import './LoginPage.css';
 
 interface LoginProps {
   onLogin: (role: any) => void;
@@ -55,60 +55,57 @@ const LoginPage: React.FC<LoginProps> = ({ onLogin }) => {
 
   return (
     <IonPage>
-      <IonContent className="ion-padding flex-center" style={{ '--background': 'var(--arborea-bg)' }}>
-        <div style={{ maxWidth: '400px', width: '100%', margin: '0 auto', marginTop: '8vh' }}>
-          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-            <div style={{ display: 'inline-flex', padding: '20px', background: 'white', borderRadius: '24px', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)' }}>
-               <ArboreaLogo size={64} />
-            </div>
-            <h1 className="arborea-title" style={{ fontSize: '36px', marginTop: '24px', marginBottom: '8px' }}>Arborea</h1>
-            <p className="text-muted" style={{ fontWeight: 500 }}>Ecosistema Digital de Copropiedades</p>
-          </div>
-
-          <div className="arborea-card">
-            <h2 className="font-bold" style={{ fontSize: '20px', marginBottom: '24px' }}>Iniciar Sesión</h2>
-            
-            <IonItem lines="none" style={{ '--background': 'var(--arborea-bg)', borderRadius: '16px', marginBottom: '16px' }}>
-              <IonLabel position="stacked" style={{ color: 'var(--arborea-tertiary)', fontWeight: 700, marginBottom: '8px' }}>Email</IonLabel>
-              <IonInput 
-                type="email" 
-                placeholder="hola@arborea.cl" 
-                value={email}
-                onIonChange={e => setEmail(e.detail.value!)}
-              />
-            </IonItem>
-
-            <IonItem lines="none" style={{ '--background': 'var(--arborea-bg)', borderRadius: '16px', marginBottom: '24px' }}>
-              <IonLabel position="stacked" style={{ color: 'var(--arborea-tertiary)', fontWeight: 700, marginBottom: '8px' }}>Contraseña</IonLabel>
-              <IonInput 
-                type="password" 
-                placeholder="••••••••" 
-                value={password}
-                onIonChange={e => setPassword(e.detail.value!)}
-              />
-            </IonItem>
-
-            <IonButton expand="block" className="arborea-btn" style={{ height: '56px', fontSize: '16px' }} onClick={handleLogin}>
-              <LogIn size={20} style={{ marginRight: '12px' }} />
-              Acceder al Portal
-            </IonButton>
-
-            <div style={{ textAlign: 'center', marginTop: '24px', fontSize: '13px' }}>
-              <span className="text-muted">¿Olvidó su acceso? </span>
-              <span style={{ color: 'var(--arborea-primary)', fontWeight: 700, cursor: 'pointer' }}>Recuperar Aquí</span>
+      <IonContent className="login-page-content" fullscreen>
+        <section className="login-layout">
+          <article className="login-form-panel">
+            <div className="login-branding">
+              <div className="login-brand-badge">
+                <ArboreaLogo size={54} />
+              </div>
+              <h1 className="arborea-title login-brand-title">Arborea</h1>
+              <p className="text-muted login-brand-subtitle">Ecosistema Digital de Copropiedades</p>
             </div>
 
-            <div style={{ marginTop: '20px', padding: '12px', background: 'rgba(0,0,0,0.03)', borderRadius: '12px', fontSize: '11px', color: '#666' }}>
-              <p style={{ margin: 0 }}><strong>Demos:</strong> super@arborea.cl, admin@arborea.cl, prop1@gmail.com</p>
-              <p style={{ margin: '4px 0 0' }}>Password: Arborea2026!</p>
-            </div>
-          </div>
+            <div className="arborea-card login-card">
+              <h2 className="font-bold login-card-title">Iniciar Sesión</h2>
 
-          <div style={{ textAlign: 'center', marginTop: '48px', opacity: 0.4 }}>
-            <Leaf size={24} color="var(--arborea-primary)" style={{ margin: '0 auto' }} />
-            <p style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px', marginTop: '8px' }}>Arborea Smart IoT Hub</p>
-          </div>
-        </div>
+              <IonItem lines="none" className="login-input-item" style={{ '--background': 'var(--arborea-bg)' }}>
+                <IonLabel position="stacked" style={{ color: 'var(--arborea-tertiary)', fontWeight: 700, marginBottom: '8px' }}>Email</IonLabel>
+                <IonInput
+                  type="email"
+                  placeholder="hola@arborea.cl"
+                  value={email}
+                  onIonChange={e => setEmail(e.detail.value!)}
+                />
+              </IonItem>
+
+              <IonItem lines="none" className="login-input-item" style={{ '--background': 'var(--arborea-bg)' }}>
+                <IonLabel position="stacked" style={{ color: 'var(--arborea-tertiary)', fontWeight: 700, marginBottom: '8px' }}>Contraseña</IonLabel>
+                <IonInput
+                  type="password"
+                  placeholder="••••••••"
+                  value={password}
+                  onIonChange={e => setPassword(e.detail.value!)}
+                />
+              </IonItem>
+
+              <IonButton expand="block" className="arborea-btn login-submit-btn" onClick={handleLogin}>
+                <LogIn size={20} style={{ marginRight: '10px' }} />
+                Acceder al Portal
+              </IonButton>
+
+              <div className="login-recovery-row">
+                <span className="text-muted">¿Olvidó su acceso? </span>
+                <span className="login-recovery-link">Recuperar Aquí</span>
+              </div>
+            </div>
+
+            <div className="login-footer-mark">
+              <Leaf size={20} color="var(--arborea-primary)" />
+              <p>Arborea Smart IoT Hub</p>
+            </div>
+          </article>
+        </section>
 
         <IonLoading isOpen={loading} message="Autenticando..." />
         <IonToast 
